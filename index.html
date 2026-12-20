@@ -213,6 +213,12 @@
             transform: scale(1.05);
         }
 
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
         header button {
             background: white;
             color: #17375e;
@@ -441,17 +447,19 @@
             </a>
         </p>
 
-        <form onsubmit="envoyerFormulaire(event)">
+        <form action="https://formspree.io/f/xoewkdpr" method="POST" onsubmit="envoyerFormulaire(event)">
             <label for="nom">Ton nom</label>
-            <input type="text" id="nom" placeholder="Ex : Marie">
+            <input type="text" id="nom" name="nom" placeholder="Ex : Marie">
 
             <label for="email">Ton e-mail</label>
-            <input type="text" id="email" placeholder="Ex : marie@gmail.com">
+            <input type="text" id="email" name="email" placeholder="Ex : marie@gmail.com">
 
             <label for="texte">Ton message</label>
-            <textarea id="texte" rows="4" placeholder="Écris ton message ici"></textarea>
+            <textarea id="texte" name="message" rows="4" placeholder="Écris ton message ici"></textarea>
 
-            <button type="submit">Envoyer</button>
+            <input type="hidden" name="_subject" value="Nouveau message depuis ton portfolio">
+
+            <button type="submit" id="boutonEnvoyer">Envoyer</button>
 
             <p id="retour"></p>
         </form>
@@ -490,10 +498,12 @@
     function envoyerFormulaire(event) {
         event.preventDefault();
 
+        var formulaire = event.target;
         var nom = document.getElementById("nom").value.trim();
         var email = document.getElementById("email").value.trim();
         var texte = document.getElementById("texte").value.trim();
         var retour = document.getElementById("retour");
+        var bouton = document.getElementById("boutonEnvoyer");
 
         if (nom === "" || email === "" || texte === "") {
             retour.textContent = "Merci de remplir tous les champs.";
@@ -507,9 +517,33 @@
             return;
         }
 
-        retour.textContent = "Merci " + nom + " ! Ton message est bien rempli.";
-        retour.style.color = "seagreen";
-        event.target.reset();
+        bouton.disabled = true;
+        bouton.textContent = "Envoi en cours...";
+        retour.textContent = "";
+
+        fetch(formulaire.action, {
+            method: "POST",
+            body: new FormData(formulaire),
+            headers: { "Accept": "application/json" }
+        })
+        .then(function (reponse) {
+            if (reponse.ok) {
+                retour.textContent = "Merci " + nom + " ! Ton message a bien été envoyé.";
+                retour.style.color = "seagreen";
+                formulaire.reset();
+            } else {
+                retour.textContent = "Oups, l'envoi a échoué. Réessaie plus tard.";
+                retour.style.color = "crimson";
+            }
+        })
+        .catch(function () {
+            retour.textContent = "Problème de connexion. Vérifie ton internet et réessaie.";
+            retour.style.color = "crimson";
+        })
+        .finally(function () {
+            bouton.disabled = false;
+            bouton.textContent = "Envoyer";
+        });
     }
 </script>
 
