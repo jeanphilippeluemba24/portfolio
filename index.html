@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jean-Philippe Luemba | Portfolio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        html {
+            scroll-padding-top: 70px;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #eef2f8;
+            color: #333;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #102b50;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+        }
+
+        .logo {
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .liens {
+            display: flex;
+            gap: 22px;
+        }
+
+        .liens a {
+            color: #dce9f8;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .liens a:hover {
+            color: #5dade2;
+        }
+
+        nav .burger {
+            display: none;
+            background: none;
+            font-size: 26px;
+            padding: 2px 10px;
+            border-radius: 8px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #102b50, #2874a6);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 16px;
+            color: #dce9f8;
+        }
+
+        .photo {
+            width: 170px;
+            height: 170px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            display: block;
+            margin: 25px auto;
+            border: 5px solid white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: transform 0.4s;
+        }
+
+        .photo:hover {
+            transform: scale(1.08) rotate(3deg);
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .btn:hover {
+            background: #1d6fa5;
+            transform: scale(1.05);
+        }
+
+        main {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            margin-bottom: 25px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            animation: apparition 0.8s ease both;
+        }
+
+        @keyframes apparition {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #17375e;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        p {
+            line-height: 1.8;
+        }
+
+        ul {
+            line-height: 2;
+        }
+
+        .cartes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .carte {
+            flex: 1 1 140px;
+            background: #eef2f8;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+            color: #17375e;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .carte:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+        }
+
+        .contact a {
+            color: #2874a6;
+            text-decoration: none;
+            font-weight: bold;
+            word-break: break-word;
+        }
+
+        .contact a.btn {
+            color: white;
+        }
+
+        footer {
+            background: #102b50;
+            text-align: center;
+            padding: 25px;
+            color: white;
+        }
+
+        button {
+            background: #17375e;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        button:hover {
+            background: #3498db;
+            transform: scale(1.05);
+        }
+
+        header button {
+            background: white;
+            color: #17375e;
+            margin-top: 20px;
+            margin-left: 10px;
+        }
+
+        header button:hover {
+            background: #dce9f8;
+        }
+
+        form {
+            margin: 25px 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 6px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #cfd8e6;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        form button {
+            margin-top: 20px;
+        }
+
+        #retour {
+            font-weight: bold;
+        }
+
+        body.sombre {
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        body.sombre section {
+            background: #1e293b;
+        }
+
+        body.sombre h2 {
+            color: #7cc4f5;
+        }
+
+        body.sombre .carte {
+            background: #0f172a;
+            color: #7cc4f5;
+        }
+
+        body.sombre input,
+        body.sombre textarea {
+            background: #0f172a;
+            color: #e2e8f0;
+            border-color: #334155;
+        }
+
+        @media (max-width: 600px) {
+            nav .burger {
+                display: block;
+            }
+
+            .liens {
+                display: none;
+                flex-direction: column;
+                gap: 0;
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            .liens.ouvert {
+                display: flex;
+            }
+
+            .liens a {
+                padding: 12px 0;
+                border-top: 1px solid rgba(255,255,255,0.15);
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            main {
+                padding: 10px;
+            }
+
+            section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <span class="logo">J-P Luemba</span>
+
+    <button class="burger" onclick="ouvrirMenu()">☰</button>
+
+    <div class="liens" id="liens">
+        <a href="#apropos" onclick="fermerMenu()">À propos</a>
+        <a href="#passions" onclick="fermerMenu()">Passions</a>
+        <a href="#competences" onclick="fermerMenu()">Compétences</a>
+        <a href="#formation" onclick="fermerMenu()">Formation</a>
+        <a href="#contact" onclick="fermerMenu()">Contact</a>
+    </div>
+</nav>
+
+<header>
+    <h1>Jean-Philippe Luemba</h1>
+
+    <img src="photo.jpg" alt="Photo de Jean-Philippe Luemba" class="photo">
+
+    <p>Étudiant en Télécommunications et Réseaux Informatiques</p>
+
+    <p>Développeur Web en formation</p>
+
+    <a href="#contact" class="btn">Me contacter</a>
+
+    <button onclick="changerMode()">🌙 Mode sombre</button>
+</header>
+
+<main>
+
+    <section id="apropos">
+        <h2>À propos de moi</h2>
+
+        <p>
+            Je suis Jean-Philippe Luemba, étudiant passionné
+            par la technologie, le numérique et les nouvelles
+            possibilités qu'offre l'informatique.
+        </p>
+
+        <p>
+            Je suis motivé à apprendre, à développer mes
+            compétences et à découvrir plusieurs domaines
+            de la technologie.
+        </p>
+    </section>
+
+    <section id="passions">
+        <h2>Mes passions</h2>
+
+        <ul>
+            <li>Les réseaux informatiques</li>
+            <li>Les télécommunications</li>
+            <li>Le développement web</li>
+            <li>La cybersécurité</li>
+            <li>Les nouvelles technologies</li>
+        </ul>
+
+        <button onclick="direBonjour()">
+            Dis bonjour
+        </button>
+
+        <p id="message"></p>
+    </section>
+
+    <section>
+        <h2>Ce que j'apprends</h2>
+
+        <p>
+            Je découvre comment fonctionne la technologie
+            et comment en développer.
+        </p>
+
+        <ul>
+            <li>HTML et CSS</li>
+            <li>Python</li>
+            <li>Les réseaux informatiques</li>
+        </ul>
+    </section>
+
+    <section id="competences">
+        <h2>Mes compétences</h2>
+
+        <div class="cartes">
+            <div class="carte">HTML</div>
+            <div class="carte">CSS</div>
+            <div class="carte">Réseau</div>
+        </div>
+    </section>
+
+    <section id="formation">
+        <h2>Ma formation</h2>
+
+        <p><strong>Établissement :</strong> ESMICOM</p>
+
+        <p>
+            <strong>Filière :</strong>
+            Télécommunications et Réseaux Informatiques
+        </p>
+
+        <p><strong>Niveau :</strong> Deuxième année</p>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Me contacter</h2>
+
+        <p>📍 Kinshasa, République démocratique du Congo</p>
+
+        <p>
+            📧 E-mail :
+            <a href="mailto:jeanphilippeluemba6@gmail.com">
+                jeanphilippeluemba6@gmail.com
+            </a>
+        </p>
+
+        <p>
+            📱 Téléphone :
+            <a href="tel:+243970191590">
+                +243 970191590
+            </a>
+        </p>
+
+        <form onsubmit="envoyerFormulaire(event)">
+            <label for="nom">Ton nom</label>
+            <input type="text" id="nom" placeholder="Ex : Marie">
+
+            <label for="email">Ton e-mail</label>
+            <input type="text" id="email" placeholder="Ex : marie@gmail.com">
+
+            <label for="texte">Ton message</label>
+            <textarea id="texte" rows="4" placeholder="Écris ton message ici"></textarea>
+
+            <button type="submit">Envoyer</button>
+
+            <p id="retour"></p>
+        </form>
+
+        <a class="btn"
+           href="https://wa.me/243970191590"
+           target="_blank">
+           Me contacter sur WhatsApp
+        </a>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Jean-Philippe Luemba</p>
+    <p>Apprendre aujourd'hui, construire demain.</p>
+</footer>
+
+<script>
+    function direBonjour() {
+        document.getElementById("message").textContent = "Merci de ta visite !";
+    }
+
+    function changerMode() {
+        document.body.classList.toggle("sombre");
+    }
+
+    function ouvrirMenu() {
+        document.getElementById("liens").classList.toggle("ouvert");
+    }
+
+    function fermerMenu() {
+        document.getElementById("liens").classList.remove("ouvert");
+    }
+
+    function envoyerFormulaire(event) {
+        event.preventDefault();
+
+        var nom = document.getElementById("nom").value.trim();
+        var email = document.getElementById("email").value.trim();
+        var texte = document.getElementById("texte").value.trim();
+        var retour = document.getElementById("retour");
+
+        if (nom === "" || email === "" || texte === "") {
+            retour.textContent = "Merci de remplir tous les champs.";
+            retour.style.color = "crimson";
+            return;
+        }
+
+        if (!email.includes("@")) {
+            retour.textContent = "Ton e-mail doit contenir un @.";
+            retour.style.color = "crimson";
+            return;
+        }
+
+        retour.textContent = "Merci " + nom + " ! Ton message est bien rempli.";
+        retour.style.color = "seagreen";
+        event.target.reset();
+    }
+</script>
+
+</body>
+</html>
